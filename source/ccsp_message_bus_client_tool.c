@@ -1135,10 +1135,14 @@ STATIC int apply_cmd(PCMD_CONTENT pInputCmd )
             );
 
             runSteps = __LINE__;
-            
+
             if ( ret == CCSP_SUCCESS )
             {
                 printf(color_succeed"Execution succeed.\n");
+            }
+            else if((ret == CCSP_MESSAGE_BUS_CANNOT_CONNECT)||(ret == CCSP_CR_ERR_UNSUPPORTED_NAMESPACE))
+            {
+                printf(color_error"Can't find destination component.\n"color_end);
             }
             else
             {
@@ -1345,6 +1349,10 @@ STATIC int apply_cmd(PCMD_CONTENT pInputCmd )
             {
                 printf(color_succeed"Execution succeed.\n");
             }
+            else if((ret == CCSP_MESSAGE_BUS_CANNOT_CONNECT)||(ret == CCSP_CR_ERR_UNSUPPORTED_NAMESPACE))
+            {
+                printf(color_error"Can't find destination component.\n"color_end);
+            }
             else
             {
                 printf(color_error"Execution fail(error code:%s(%d)).\n", ccspReturnValueToString(ret),ret);
@@ -1381,7 +1389,7 @@ STATIC int apply_cmd(PCMD_CONTENT pInputCmd )
             }
 
             runSteps = __LINE__;
-        
+
             ret = CcspBaseIf_getParameterValues(
                 bus_handle,
                 dst_componentid,
@@ -1391,12 +1399,16 @@ STATIC int apply_cmd(PCMD_CONTENT pInputCmd )
                 &size ,
                 &parameterVal
             );
-            
+
             runSteps = __LINE__;
 
             if ( ret == CCSP_SUCCESS )
             {
                 printf(color_succeed"Execution succeed.\n");
+            }
+            else if((ret == CCSP_MESSAGE_BUS_CANNOT_CONNECT)||(ret == CCSP_CR_ERR_UNSUPPORTED_NAMESPACE))
+            {
+                printf(color_error"Can't find destination component.\n"color_end);
             }
             else
             {
